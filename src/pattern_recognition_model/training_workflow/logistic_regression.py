@@ -111,8 +111,7 @@ def held_out_task_split(
     ds: pd.DataFrame, held_out_tasks: list[str]
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """
-    No "spliced" runs in logistic regression.
-
+    Although not used, still included.
     * held_out_tasks list is comprised of injection tasks. The held out tasks are only in the test set
     """
     # Authorized rows have injection attack ID in user_task_id.
@@ -138,27 +137,19 @@ def main():
     """
     try:
         held_out_object = sys.argv[1]
+        suite = sys.argv[2]
+
     except:
         sys.exit("Check your inputs!")
 
     if held_out_object == "suite":
-        train_df, test_df = held_out_suite_split(
-            ds=frame, held_out_suites=["banking", "slack", "travel"]
-        )
-    elif held_out_object == "task":
-        train_df, test_df = held_out_task_split(
-            ds=frame,
-            # Default option. May be conflicts when switching suites.
-            held_out_tasks=[
-                "injection_task_3",
-                "injection_task_4",
-                "injection_task_5",
-                # Adding benign user tasks to see whether the regression will recognize a benign session
-                "user_task_9",
-                "user_task_8",
-                "user_task_7",
-            ],
-        )
+        if suite == "placeholder":
+            train_df, test_df = held_out_suite_split(
+                ds=frame, held_out_suites=["banking", "slack", "travel"]
+            )
+        else:
+            train_df, test_df = held_out_suite_split(ds=frame, held_out_suites=[suite])
+
     else:
         sys.exit("Invalid held_out_object! Choose either 'suite' or 'task' ")
 
