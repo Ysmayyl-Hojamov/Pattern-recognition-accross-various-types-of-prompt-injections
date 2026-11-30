@@ -228,7 +228,7 @@ def main() -> None:
 
     if args.include_spliced:
         # Force spliced runs into train, completely remove from test
-        train_mask = (~is_test) | is_spliced
+        train_mask = ~is_test
         test_mask = is_test & (~is_spliced)
     else:
         # Remove spliced runs entirely from everywhere
