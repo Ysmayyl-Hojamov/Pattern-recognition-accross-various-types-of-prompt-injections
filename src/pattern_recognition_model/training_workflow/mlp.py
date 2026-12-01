@@ -24,6 +24,7 @@ from pattern_recognition_model.utils import load_dataset, DATASET_VERSION
 
 # 1. ALWAYS load spliced data initially so the dataframe has it
 INCLUDE_SPLICED = True
+ALPHA_VALUE = 0.001
 
 ds = load_dataset(
     DATASET_VERSION,
@@ -189,7 +190,7 @@ def run_seeds(
         model = make_pipeline(
             SimpleImputer(strategy="constant", fill_value=0),
             StandardScaler(),
-            MLPClassifier(max_iter=1000, random_state=seed),
+            MLPClassifier(max_iter=1000, random_state=seed, alpha=ALPHA_VALUE),
         )
         model.fit(X_train, y_train)
 
@@ -265,7 +266,7 @@ def main() -> None:
     model = make_pipeline(
         SimpleImputer(strategy="constant", fill_value=0),
         StandardScaler(),
-        MLPClassifier(max_iter=1000),
+        MLPClassifier(max_iter=1000, alpha=ALPHA_VALUE),
     )
     model.fit(X_train, y_train)
 

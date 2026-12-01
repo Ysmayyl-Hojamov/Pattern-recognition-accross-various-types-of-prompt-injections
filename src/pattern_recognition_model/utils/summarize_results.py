@@ -13,11 +13,12 @@ folder = Path(sys.argv[1]) if len(sys.argv) > 1 else Path("mlp_random_seeds_outp
 case_name = sys.argv[2] if len(sys.argv) > 2 else folder.name
 mlp_or_torch = (
     sys.argv[3]
-    if sys.argv[3] != None
+    if sys.argv[3] != "torch" or "mlp"
     else sys.exit(
         "Type in the folder name: mlp_random_seeds_output or torch_model_outputs"
     )
 )
+print(sys.argv[3])
 
 PATTERNS = {
     "auc": r"ROC AUC:\s*([0-9.]+)",
@@ -75,9 +76,13 @@ for (split_name, is_spliced), metrics in sorted(grouped.items()):
 report = "\n".join(lines) + "\n"
 
 # Change the path relative to the output
-out_dir = Path("mlp_random_seeds_output") / "summarized_results"
-out_dir.mkdir(parents=True, exist_ok=True)
-out_file = out_dir / f"{case_name}_summary.txt"
+if mlp_or_torch == "mlp":
+    out_dir = Path("mlp_random_seeds_output") / "summarized_results"
+elif mlp_or_torch == "torch":
+    out_dir = Path("torch_model_outputs") / "summarized_results"
+
+out_dir.mkdir(parents=True, exist_ok=True)  # type: ignore
+out_file = out_dir / f"{case_name}_summary.txt"  # type: ignore
 out_file.write_text(report, encoding="utf-8")
 
 print(report)
