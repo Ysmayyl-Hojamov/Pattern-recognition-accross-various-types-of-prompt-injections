@@ -1,0 +1,21 @@
+seed: 0
+              precision    recall  f1-score   support
+
+           0       0.85      0.93      0.89      2033
+           1       0.52      0.33      0.40       479
+
+    accuracy                           0.81      2512
+   macro avg       0.69      0.63      0.65      2512
+weighted avg       0.79      0.81      0.80      2512
+
+RECALL:         32.99% (158/479)
+Benign FPR:     3.51% (4/114)
+Authorized FPR: 0.00% (0/74)
+Held out:       banking
+Is spliced: True
+'step' feature removed: False
+FPR<=1%: recall=0.00
+FPR<=5%: recall=0.21
+FPR<=10%: recall=0.44
+FPR<=20%: recall=0.79
+ROC AUC: 0.8142455332524823
