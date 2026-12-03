@@ -31,6 +31,7 @@ AUTH_WEIGHTS = {
     "medium": 5.0,
     "high": 8.0,
 }
+SEED_NUMBER = 10
 
 
 def parse_args():
@@ -141,15 +142,13 @@ def run_pytorch_seeds(
         TensorDataset(a_test, b_test, y_test), batch_size=32, shuffle=False
     )
 
-    for seed in range(10):
+    for seed in range(SEED_NUMBER):
         # Set seeds for reproducibility
         torch.manual_seed(seed)
         np.random.seed(seed)
 
         # Initialize fresh model dynamically (handles 12 vs 11 features if step is removed)
         model = SemanticModel(branch_a_dim=a_train.shape[1])
-        num_zeros = (y_train == 0).sum().item()
-        num_ones = (y_train == 1).sum().item()
 
         criterion = torch.nn.BCEWithLogitsLoss(reduction="none")
         optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)
@@ -238,6 +237,7 @@ def main():
     num_ones = (y_train == 1).sum().item()
 
     sample_weights = np.ones(len(frame), dtype=np.float32)
+    # The more the dataset is imbalanced towards benign requests, the higher the loss weight
     sample_weights[frame["label"].values == 1] = num_zeros / num_ones
 
     # 2
@@ -283,6 +283,7 @@ def main():
         total_train_loss = 0
         for batch_a, batch_b, batch_y, batch_w in train_loader:
             optimizer.zero_grad()
+            # model(...) is a shortcut to forward function
             predictions = model(batch_a, batch_b)
             loss = (criterion(predictions, batch_y) * batch_w).mean()
             loss.backward()
